@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { double } from './double.mjs';
 import { fizzbuzz } from './fizzbuzz.mjs';
+import { clamp } from './clamp.mjs';
 
 test('returns an empty sequence for zero', () => {
   assert.equal(fizzbuzz(0), '');
@@ -34,4 +35,25 @@ test('doubles zero', () => {
 
 test('doubles a negative number', () => {
   assert.equal(double(-3), -6);
+});
+
+test('clamps a value below the range to min', () => {
+  assert.equal(clamp(-5, 0, 10), 0);
+});
+
+test('clamps a value above the range to max', () => {
+  assert.equal(clamp(15, 0, 10), 10);
+});
+
+test('returns a value inside the range unchanged', () => {
+  assert.equal(clamp(5, 0, 10), 5);
+});
+
+test('returns a value equal to a bound unchanged', () => {
+  assert.equal(clamp(0, 0, 10), 0);
+  assert.equal(clamp(10, 0, 10), 10);
+});
+
+test('throws RangeError when min is greater than max', () => {
+  assert.throws(() => clamp(5, 10, 0), RangeError);
 });
