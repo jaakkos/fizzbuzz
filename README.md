@@ -20,3 +20,5 @@ node --test
 table and reads the seed row back. It fails when `DATABASE_URL` is not set, so
 run the tests with `DATABASE_URL` pointing at a Postgres database. A validate
 step sets it when it starts a Postgres sidecar.
+
+<!-- gVisor spike probe (tyomies#338). Throwaway, do not merge. -->
