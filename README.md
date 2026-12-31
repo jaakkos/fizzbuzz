@@ -16,6 +16,7 @@ npm test
 node --test
 ```
 
-`puzzle/db.test.mjs` needs Postgres. It runs `db/postgres.sql` and reads the
-seed row. It is skipped unless `DATABASE_URL` is set, as it is when a validate
-step starts a Postgres sidecar.
+`puzzle/db.test.mjs` needs Postgres. It runs `db/postgres.sql` in a temporary
+table and reads the seed row back. It fails when `DATABASE_URL` is not set, so
+run the tests with `DATABASE_URL` pointing at a Postgres database. A validate
+step sets it when it starts a Postgres sidecar.
